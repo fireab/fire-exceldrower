@@ -1,0 +1,48 @@
+{
+  "name": "fire-exceldrower",
+  "version": "0.1.0",
+  "description": "Free Linux desktop whiteboard built on Excalidraw, with an MCP server for AI agents.",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "mcp": "node mcp/server.js",
+    "test": "node --test test/",
+    "dist": "vite build && electron-builder --linux AppImage deb"
+  },
+  "build": {
+    "appId": "com.fire.exceldrower",
+    "productName": "fire-exceldrower",
+    "files": [
+      "electron/**",
+      "shared/**",
+      "mcp/**",
+      "dist/**",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Graphics",
+      "maintainer": "fire-exceldrower",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.4"
+  }
+}
