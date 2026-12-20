@@ -27,7 +27,7 @@ they share **files on disk**.
 
 | Path | What is in it |
 | --- | --- |
-| `electron/main.js` | Electron main process. Opens the window, serves the built UI as `app://ui/…`, does all file work, watches the open file. |
+| `electron/main.js` | Electron main process. Opens the window (or, with `--mcp`, runs the MCP server), serves the built UI as `app://ui/…`, does all file work, watches the open file. |
 | `electron/preload.cjs` | The only bridge from UI to main process. Exposes `window.fire.*`. |
 | `src/main.jsx` | UI entry. Switches between the two screens. |
 | `src/Home.jsx` | Home screen: new / open / recent / older drawings, rename, trash, previews. |
@@ -61,6 +61,11 @@ watches the drawing's folder; when the open file changes and the content is not
 what the app itself last wrote, it sends `file-changed` to the UI, which calls
 `updateScene`. If you and an agent edit at the very same moment, the last
 write wins.
+
+**MCP mode.** `fire-exceldrower --mcp` opens no window: `main.js` starts its
+own binary again with `ELECTRON_RUN_AS_NODE=1` to run `mcp/server.js` as plain
+Node, passing stdin/stdout straight through. So installed users get the MCP
+server without installing Node.js or knowing where the app's files are.
 
 **Recent vs older.** There is no separate "recent files" database: the home
 screen lists the drawings folder sorted by file modification time. "Recent" is

@@ -14,7 +14,41 @@ your drawings too.
 - **AI agents can draw.** Point an agent at the MCP server; if the drawing is
   open in the app, you watch it update live.
 
-## Quick start
+## Install
+
+Download the `.deb` or AppImage from the **Releases** page, then:
+
+```bash
+sudo apt install ./fire-exceldrower_0.1.0_amd64.deb
+```
+
+Open **fire-exceldrower** from your app menu. The **[User guide](docs/USER_GUIDE.md)**
+covers the AppImage, everyday use, where files live and troubleshooting.
+
+## Connect an AI agent (MCP)
+
+The installed app is also an MCP server: `fire-exceldrower --mcp`. With Claude Code:
+
+```bash
+claude mcp add fire-exceldrower -- fire-exceldrower --mcp
+```
+
+Any other MCP client (Claude Desktop, Cursor, …), in its MCP config:
+
+```json
+{
+  "mcpServers": {
+    "fire-exceldrower": { "command": "fire-exceldrower", "args": ["--mcp"] }
+  }
+}
+```
+
+Then ask the agent things like *"Create a drawing called Architecture showing
+user → API → database"*. Setup for each app is in the
+[User guide](docs/USER_GUIDE.md#let-an-ai-agent-draw-mcp); every tool is in
+[docs/MCP.md](docs/MCP.md).
+
+## Run from source
 
 You need Node.js 20+ and npm.
 
@@ -27,46 +61,7 @@ npm start
 ```
 
 `npm start` builds the UI and opens the app. For development with hot reload, use `npm run dev`.
-
-## Connect an AI agent (MCP)
-
-The MCP server is `mcp/server.js`. Run it with Node; agents start it for you.
-
-**Claude Code:**
-
-```bash
-claude mcp add fire-exceldrower -- node /full/path/to/exceldrower/mcp/server.js
-```
-
-**Any other MCP client** (Claude Desktop, Cursor, …) — add to its MCP config:
-
-```json
-{
-  "mcpServers": {
-    "fire-exceldrower": {
-      "command": "node",
-      "args": ["/full/path/to/exceldrower/mcp/server.js"]
-    }
-  }
-}
-```
-
-**Installed from the `.deb`** (no Node.js needed; the app runs its own copy of the server):
-
-```json
-{
-  "mcpServers": {
-    "fire-exceldrower": {
-      "command": "/opt/fire-exceldrower/fire-exceldrower",
-      "args": ["/opt/fire-exceldrower/resources/app.asar/mcp/server.js"],
-      "env": { "ELECTRON_RUN_AS_NODE": "1" }
-    }
-  }
-}
-```
-
-Then ask the agent things like *"Create a drawing called Architecture showing
-user → API → database"*. See [docs/MCP.md](docs/MCP.md) for every tool.
+To use the MCP server from source, point your agent at `node /full/path/to/exceldrower/mcp/server.js`.
 
 ## Build a Linux package
 
@@ -99,6 +94,7 @@ If you change it, set it for both the app and the MCP server so they see the sam
 
 ## Documentation
 
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — install, everyday use, MCP setup, troubleshooting
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the code is laid out and how the pieces talk
 - [docs/MCP.md](docs/MCP.md) — MCP tools reference for agents and integrators
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — how to work on the project, add features, release

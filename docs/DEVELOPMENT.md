@@ -89,4 +89,11 @@ fonts are copied, then run the app and `npm test`.
 2. Run `npm test` and try the app.
 3. Run `npm run dist`; packages land in `release/`. Check the `.deb` with
    `dpkg -c release/*.deb`, and start `release/linux-unpacked/fire-exceldrower`.
-4. Commit (`Release vX.Y.Z`) and tag: `git tag vX.Y.Z`.
+   Test MCP mode on the build too:
+   `release/linux-unpacked/fire-exceldrower --mcp` should wait silently on stdin.
+4. Commit (`Release vX.Y.Z`) and tag: `git tag vX.Y.Z`, then
+   `git push && git push --tags`.
+5. Make a GitHub release with both packages attached:
+   `gh release create vX.Y.Z release/*.deb release/*.AppImage --generate-notes`.
+   Users follow [USER_GUIDE.md](USER_GUIDE.md), so update it when install
+   steps or file names change.

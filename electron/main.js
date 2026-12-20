@@ -2,6 +2,7 @@
 // The UI (src/) talks to this file only through the functions in preload.cjs.
 
 import { app, BrowserWindow, dialog, ipcMain, Menu, net, protocol, shell } from 'electron';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -111,9 +112,27 @@ function serveUi() {
   });
 }
 
-Menu.setApplicationMenu(null);
-app.whenReady().then(() => {
-  serveUi();
-  createWindow();
-});
-app.on('window-all-closed', () => app.quit());
+// --- MCP mode ---------------------------------------------------------------
+// `fire-exceldrower --mcp` runs the MCP server (mcp/server.js) on stdio instead
+// of opening a window, so installed users need no Node.js or file paths.
+// The app's own binary runs the server as plain Node (ELECTRON_RUN_AS_NODE).
+function runMcpServer() {
+  app.disableHardwareAcceleration(); // no window, so no GPU process needed
+  const server = path.join(here, '..', 'mcp', 'server.js');
+  const child = spawn(process.execPath, [server], {
+    stdio: 'inherit',
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+  });
+  child.on('exit', (code) => app.exit(code ?? 0));
+}
+
+if (process.argv.includes('--mcp')) {
+  runMcpServer();
+} else {
+  Menu.setApplicationMenu(null);
+  app.whenReady().then(() => {
+    serveUi();
+    createWindow();
+  });
+  app.on('window-all-closed', () => app.quit());
+}
