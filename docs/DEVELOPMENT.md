@@ -88,6 +88,14 @@ fonts are copied, then run the app and `npm test`.
   AppImage), `build/icon.png` and `electron/icon.png` (window icon). Commit the
   PNGs too. The home screen shows the SVG directly.
 
+## README screenshots
+
+`docs/images/home.png` and `docs/images/editor.png` are shown in the README.
+Retake them when the UI changes visibly: use a folder of tidy demo drawings
+(`FIRE_EXCELDROWER_DIR=/some/demo/folder npm start`), make the window about
+1280×820, and save screenshots at 2× scale so they stay sharp. Don't show real
+personal drawings or paths.
+
 ## CI and releases (GitHub Actions)
 
 `.github/workflows/release.yml` runs on every push to `master`/`main`, on pull

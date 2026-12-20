@@ -42,6 +42,7 @@ they share **files on disk**.
 | `scripts/make-icons.js` | `npm run icons`: renders `build/icon.svg` to PNGs. |
 | `build/` | App icon: `icon.svg` (source) and rendered PNGs in `icons/`. |
 | `test/` | Tests (`npm test`). |
+| `docs/images/` | Screenshots used in the README. |
 | `dist/` | Built UI (generated, not committed). |
 | `src/public/fonts/` | Excalidraw fonts copied by `vite.config.js` (generated, not committed). |
 
