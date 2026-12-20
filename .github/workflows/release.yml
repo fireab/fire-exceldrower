@@ -1,12 +1,12 @@
 # Builds, tests and packages the app on Linux and Windows.
-# Pushing a tag like v0.2.0 also publishes a GitHub release with the packages.
-# See docs/DEVELOPMENT.md "Releasing".
+# On master/main, if package.json has a version with no GitHub release yet,
+# it then creates release v<version> with the packages. So: bump the version,
+# push, done. See docs/DEVELOPMENT.md "Releasing".
 name: Build and release
 
 on:
   push:
     branches: [master, main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -38,16 +38,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Check tag matches package.json version
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          version="v$(node -p "require('./package.json').version")"
-          if [ "$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match package.json version $version"
-            exit 1
-          fi
-
       - run: npm ci
       - run: npm test
       - run: npm run ${{ matrix.dist }}
@@ -62,19 +52,37 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Is this version already released?
+        id: version
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag is already released; bump version in package.json to release again."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/download-artifact@v4
+        if: steps.version.outputs.new == 'true'
         with:
           path: packages
           merge-multiple: true
+
       - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.version.outputs.new == 'true'
         run: |
+          tag="${{ steps.version.outputs.tag }}"
           ls -l packages
-          gh release create "$GITHUB_REF_NAME" packages/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "fire-exceldrower $GITHUB_REF_NAME" \
+          gh release create "$tag" packages/* \
+            --target "$GITHUB_SHA" \
+            --title "fire-exceldrower $tag" \
             --generate-notes

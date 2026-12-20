@@ -91,37 +91,34 @@ fonts are copied, then run the app and `npm test`.
 ## CI and releases (GitHub Actions)
 
 `.github/workflows/release.yml` runs on every push to `master`/`main`, on pull
-requests, and on version tags. On both Ubuntu and Windows it runs `npm ci`,
-`npm test`, builds the packages, and runs `npm run smoke` against the packaged
-app (it starts `<app> --mcp` and creates a drawing through MCP). The packages
-are kept as workflow artifacts, so you can download a build of any commit from
-the run's page.
+requests, and from the **Run workflow** button on the Actions tab. On both
+Ubuntu and Windows it runs `npm ci`, `npm test`, builds the packages, and runs
+`npm run smoke` against the packaged app (it starts `<app> --mcp` and creates a
+drawing through MCP). The packages are kept as workflow artifacts, so you can
+download a build of any commit from the run's page.
 
-When the push is a tag like `v0.2.0`, a last job creates the GitHub release and
-attaches the `.exe`, `.deb` and `.AppImage`. The tag must match `version` in
-`package.json`, or the build fails.
+After both builds pass on `master`/`main`, the `release` job reads `version`
+from `package.json`. If there is no GitHub release `v<version>` yet, it creates
+one, with its tag on that commit, release notes made from the commits, and the
+`.exe`, `.deb` and `.AppImage` attached. If that version is already released,
+it does nothing. You never tag by hand.
 
 ## Releasing
 
 1. Bump `version` in `package.json` (and in `mcp/server.js`), then run
    `npm install` so `package-lock.json` matches.
 2. Run `npm test` and try the app.
-3. Commit (`Release vX.Y.Z`), tag and push:
+3. Commit (`Release vX.Y.Z`) and push:
 
    ```bash
-   git tag vX.Y.Z
-   ```
-
-   ```bash
-   git push && git push --tags
+   git push
    ```
 
 4. Wait for the *Build and release* workflow to finish. The release appears on
-   the repo's Releases page with release notes made from the commits. Edit the
-   notes there if you like.
+   the repo's Releases page. Edit the notes there if you like.
 
-If the workflow fails, fix the problem, delete the tag
-(`git tag -d vX.Y.Z && git push --delete origin vX.Y.Z`) and tag again.
+If the workflow fails, fix the problem and push again: the release is only made
+once a run passes.
 
 Users follow [USER_GUIDE.md](USER_GUIDE.md), so update it when install steps
 or file names change.

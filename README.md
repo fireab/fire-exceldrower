@@ -76,8 +76,8 @@ npm run dist:win
 
 `npm run dist` makes the Linux AppImage and `.deb`, and `npm run dist:win` makes
 the Windows installer, all in `release/`. Building for Windows on Linux needs
-Wine. You usually don't build releases by hand: pushing a version tag makes
-GitHub Actions build both and publish a release (see
+Wine. You usually don't build releases by hand: pushing a new `version` in
+`package.json` to `master` makes GitHub Actions build both and publish a release (see
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#releasing)).
 
 ## Commands

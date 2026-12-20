@@ -117,6 +117,8 @@ function serveUi() {
 // `fire-exceldrower --mcp` runs the MCP server (mcp/server.js) on stdio instead
 // of opening a window, so installed users need no Node.js or file paths.
 // The app's own binary runs the server as plain Node (ELECTRON_RUN_AS_NODE).
+// Without a screen (SSH, servers, CI) Linux also needs --ozone-platform=headless
+// on the command line: Chromium checks for a display before this file runs.
 function runMcpServer() {
   app.disableHardwareAcceleration(); // no window, so no GPU process needed
   const server = path.join(here, '..', 'mcp', 'server.js');

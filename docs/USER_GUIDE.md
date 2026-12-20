@@ -263,6 +263,7 @@ claude mcp remove fire-exceldrower
 
 | Problem | Fix |
 | --- | --- |
+| Linux: MCP server exits with `Missing X server or $DISPLAY` (agent runs over SSH or on a server) | Add `--ozone-platform=headless` to the arguments: `["--mcp", "--ozone-platform=headless"]`. |
 | Windows says *"Windows protected your PC"* | The installer isn't code-signed. Click **More info → Run anyway**. |
 | AppImage doesn't start: `libfuse.so.2` missing | `sudo apt install libfuse2t64` (older systems: `libfuse2`) |
 | AI assistant says the server failed or isn't connected | Run `fire-exceldrower --mcp` in a terminal. It should wait silently (press Ctrl+C to stop). If it says *command not found*, use the full path: `/opt/fire-exceldrower/fire-exceldrower` for the `.deb`, the AppImage's path, or the `.exe` path on Windows. |

@@ -38,7 +38,7 @@ they share **files on disk**.
 | `mcp/server.js` | MCP server: one `registerTool` call per tool. |
 | `scripts/dev.js` | `npm run dev`: Vite dev server + Electron. |
 | `scripts/smoke-mcp.js` | `npm run smoke`: checks a packaged app works as an MCP server (used by CI). |
-| `.github/workflows/release.yml` | CI: test and package on Linux and Windows; publish a release on version tags. |
+| `.github/workflows/release.yml` | CI: test and package on Linux and Windows; publish a release when `package.json` has a new version. |
 | `scripts/make-icons.js` | `npm run icons`: renders `build/icon.svg` to PNGs. |
 | `build/` | App icon: `icon.svg` (source) and rendered PNGs in `icons/`. |
 | `test/` | Tests (`npm test`). |

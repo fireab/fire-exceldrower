@@ -14,8 +14,8 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fire-exceldrower-smoke-'));
 const client = new Client({ name: 'smoke', version: '1.0.0' });
 await client.connect(new StdioClientTransport({
   command: path.resolve(app),
-  // --no-sandbox: CI machines can't use Chromium's sandbox. MCP mode opens no window.
-  args: ['--mcp', '--no-sandbox'],
+  // CI has no screen and can't use Chromium's sandbox; MCP mode needs neither.
+  args: ['--mcp', '--ozone-platform=headless', '--no-sandbox'],
   env: { ...process.env, FIRE_EXCELDROWER_DIR: dir },
 }));
 
