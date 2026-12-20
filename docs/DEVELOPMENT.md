@@ -1,0 +1,77 @@
+# Development guide
+
+## Rules
+
+These also live in [`CLAUDE.md`](../CLAUDE.md) so AI assistants follow them.
+
+1. Commit every change as you make it: one commit per feature or fix, with a clear message.
+2. No AI co-author lines (`Co-Authored-By: Claude` or similar) in commits or PRs.
+3. Keep it simple, fast and easy to maintain: plain JavaScript, few dependencies.
+4. Update `README.md` / `docs/` in the same commit as the change they describe.
+
+## Setup
+
+Node.js 20+ and npm, on Linux.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+`npm run dev` starts Vite (UI hot reload) and Electron. Changes in `src/` show
+up at once; changes in `electron/` need a restart (close the window, run again).
+
+To keep test drawings away from your real ones:
+
+```bash
+FIRE_EXCELDROWER_DIR=/tmp/fire-test npm run dev
+```
+
+## Testing
+
+```bash
+npm test
+```
+
+This starts the MCP server and drives it with a real MCP client
+(`test/mcp.test.js`). Add a test for every new MCP tool.
+
+The desktop UI has no automated tests yet. Before committing a UI change, check
+by hand: create a drawing, draw, go Home (preview shows it), reopen, rename,
+move to trash, and edit the open file with the MCP server to see it reload.
+
+## Common tasks
+
+**Add something the UI can ask the main process to do** (e.g. "duplicate drawing"):
+1. Add a function to the `api` object in `electron/main.js` (file helpers go in `shared/storage.js`).
+2. Add the same name to `electron/preload.cjs`.
+3. Call `window.fire.yourFunction()` from `src/`.
+
+**Add an MCP tool:** see [MCP.md › Adding a tool](MCP.md#adding-a-tool).
+
+**Change the save delay:** `SAVE_DELAY_MS` in `src/Editor.jsx`.
+
+**Change what "recent" means:** `WEEK` in `src/Home.jsx`.
+
+## Updating dependencies
+
+```bash
+npm outdated
+```
+
+```bash
+npm update
+```
+
+After updating `@excalidraw/excalidraw`, delete `src/public/fonts` so the new
+fonts are copied, then run the app and `npm test`.
+
+## Releasing
+
+1. Bump `version` in `package.json` (and in `mcp/server.js`).
+2. Run `npm test` and try the app.
+3. Run `npm run dist`; packages land in `release/`.
+4. Commit (`Release vX.Y.Z`) and tag: `git tag vX.Y.Z`.
