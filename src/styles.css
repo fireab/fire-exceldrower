@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f6f5f2;
+  color: #1e1e1e;
+}
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid #d0cec8;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: #f0eee9; }
+button.primary { background: #e8590c; border-color: #e8590c; color: #fff; }
+button.primary:hover { background: #d9480f; }
+
+/* ---- Home ---- */
+.home { max-width: 1200px; margin: 0 auto; padding: 32px; }
+.home header { display: flex; align-items: center; justify-content: space-between; }
+.home h1 { font-size: 24px; margin: 0; }
+.home .actions { display: flex; gap: 8px; }
+.folder { color: #777; font-size: 13px; margin: 6px 0 24px; }
+.empty { padding: 60px; text-align: center; color: #777; border: 2px dashed #d0cec8; border-radius: 12px; }
+.home h2 { font-size: 15px; color: #555; margin: 24px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #e3e1dc; border-radius: 12px; overflow: hidden; }
+.card:hover { border-color: #e8590c; }
+.thumb { height: 150px; cursor: pointer; background: #fff; display: flex; padding: 8px; }
+.thumb-inner { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.thumb-inner svg { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.meta { display: grid; grid-template-columns: 1fr auto; padding: 8px 10px; border-top: 1px solid #eee; gap: 2px 8px; }
+.meta .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta input { font: inherit; font-weight: 600; width: 100%; }
+.meta .time { grid-column: 1; color: #888; font-size: 12px; }
+.card-actions { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; }
+.card-actions button { padding: 4px 8px; border: none; background: none; opacity: .5; }
+.card-actions button:hover { opacity: 1; background: #f0eee9; }
+
+/* ---- Editor ---- */
+.editor { height: 100%; }
+.loading { padding: 40px; color: #777; }
+.topbar { display: flex; align-items: center; gap: 8px; }
+.topbar .title {
+  font: inherit; font-weight: 600; width: 180px; padding: 6px 8px;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit;
+}
+.topbar .title:hover, .topbar .title:focus { border-color: #d0cec8; background: #fff; color: #1e1e1e; }
+.topbar .status { font-size: 12px; color: #888; min-width: 52px; }
+.topbar button { padding: 6px 12px; height: 36px; display: flex; align-items: center; white-space: nowrap; }
