@@ -37,6 +37,8 @@ they share **files on disk**.
 | `shared/elements.js` | Create shapes, text, labels and bound arrows; summarize a drawing. |
 | `mcp/server.js` | MCP server: one `registerTool` call per tool. |
 | `scripts/dev.js` | `npm run dev`: Vite dev server + Electron. |
+| `scripts/make-icons.js` | `npm run icons`: renders `build/icon.svg` to PNGs. |
+| `build/` | App icon: `icon.svg` (source) and rendered PNGs in `icons/`. |
 | `test/` | Tests (`npm test`). |
 | `dist/` | Built UI (generated, not committed). |
 | `src/public/fonts/` | Excalidraw fonts copied by `vite.config.js` (generated, not committed). |

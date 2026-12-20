@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- fire-exceldrower app icon. Source of truth: render PNGs with `npm run icons`. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#e8410c"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd43b"/>
+      <stop offset="1" stop-color="#ff922b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#7a1d00" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- background tile -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="232" rx="108" fill="#fff" opacity="0.08"/>
+
+  <!-- sketch card with a hand-drawn diagram -->
+  <g transform="rotate(-7 236 300)" filter="url(#shadow)">
+    <rect x="78" y="176" width="316" height="248" rx="30" fill="#fffaf5"/>
+    <g fill="none" stroke="#1e1e1e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <!-- box -->
+      <path d="M118 236 C150 232 190 233 222 236 C224 262 223 290 221 314 C188 317 150 316 120 313 C117 288 116 262 118 236 Z"/>
+      <!-- circle -->
+      <path d="M318 330 C318 300 340 286 356 290 C374 294 382 316 378 338 C374 362 352 372 334 364 C322 358 318 346 318 330 Z"/>
+      <!-- arrow from box to circle -->
+      <path d="M232 296 C258 306 282 318 304 330"/>
+      <path d="M282 334 L306 331 L296 309"/>
+    </g>
+  </g>
+
+  <!-- flame -->
+  <g transform="translate(372 150)" filter="url(#shadow)">
+    <path fill="#fff" d="M0 -112 C34 -70 84 -40 78 22 C73 78 38 108 0 108 C-38 108 -76 80 -78 26 C-80 -14 -56 -38 -42 -66 C-32 -34 -16 -22 -10 -28 C-18 -60 -12 -88 0 -112 Z"/>
+    <path fill="url(#core)" d="M2 -22 C22 6 44 28 40 62 C37 88 20 98 0 98 C-20 98 -38 86 -40 60 C-41 38 -28 24 -20 6 C-12 24 -2 26 0 20 C-4 6 -4 -8 2 -22 Z"/>
+  </g>
+</svg>

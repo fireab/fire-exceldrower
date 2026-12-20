@@ -20,7 +20,8 @@ button.primary:hover { background: #d9480f; }
 /* ---- Home ---- */
 .home { max-width: 1200px; margin: 0 auto; padding: 32px; }
 .home header { display: flex; align-items: center; justify-content: space-between; }
-.home h1 { font-size: 24px; margin: 0; }
+.home h1 { font-size: 24px; margin: 0; display: flex; align-items: center; gap: 10px; }
+.home .logo { width: 40px; height: 40px; }
 .home .actions { display: flex; gap: 8px; }
 .folder { color: #777; font-size: 13px; margin: 6px 0 24px; }
 .empty { padding: 60px; text-align: center; color: #777; border: 2px dashed #d0cec8; border-radius: 12px; }

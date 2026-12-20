@@ -1,6 +1,7 @@
 // Home screen: create a new drawing, or open a recent / older one.
 import React, { useEffect, useRef, useState } from 'react';
 import { exportToSvg, restore } from '@excalidraw/excalidraw';
+import logo from '../build/icon.svg';
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
@@ -27,7 +28,7 @@ export default function Home({ onOpen }) {
   return (
     <div className="home">
       <header>
-        <h1>🔥 fire-exceldrower</h1>
+        <h1><img src={logo} alt="" className="logo" />fire-exceldrower</h1>
         <div className="actions">
           <button className="primary" onClick={createNew}>+ New drawing</button>
           <button onClick={openFile}>Open file…</button>

@@ -11,7 +11,8 @@
     "start": "vite build && electron .",
     "mcp": "node mcp/server.js",
     "test": "node --test test/*.test.js",
-    "dist": "vite build && electron-builder --linux AppImage deb"
+    "dist": "vite build && electron-builder --linux AppImage deb",
+    "icons": "electron scripts/make-icons.js"
   },
   "build": {
     "appId": "com.fire.exceldrower",
@@ -30,7 +31,7 @@
         "AppImage",
         "deb"
       ],
-      "icon": "build/icon.png",
+      "icon": "build/icons",
       "syncDesktopName": true
     },
     "directories": {

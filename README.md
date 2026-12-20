@@ -87,6 +87,7 @@ AppImage executable (`chmod +x`) and run it.
 | `npm test` | Run the MCP server tests |
 | `npm run mcp` | Start the MCP server by hand (stdio) |
 | `npm run dist` | Build AppImage + `.deb` into `release/` |
+| `npm run icons` | Re-render the app icon PNGs from `build/icon.svg` |
 
 ## Settings
 

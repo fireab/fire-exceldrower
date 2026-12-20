@@ -78,8 +78,10 @@ fonts are copied, then run the app and `npm test`.
   bundles them into `dist/`. Keep it that way: it saves ~70 MB.
 - `homepage` in `package.json` is a placeholder (the `.deb` format requires
   one). Replace it with the project's real URL once it has one.
-- The icon is `build/icon.png` (also copied to `electron/icon.png` for the
-  window). Redraw it with `python3 scripts/make-icon.py`.
+- The icon's source is `build/icon.svg`. After editing it, run `npm run icons`
+  to render `build/icons/<size>x<size>.png` (16–512 px, used by the `.deb` and
+  AppImage), `build/icon.png` and `electron/icon.png` (window icon). Commit the
+  PNGs too. The home screen shows the SVG directly.
 
 ## Releasing
 
