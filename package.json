@@ -10,7 +10,7 @@
     "build": "vite build",
     "start": "vite build && electron .",
     "mcp": "node mcp/server.js",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "dist": "vite build && electron-builder --linux AppImage deb"
   },
   "build": {
