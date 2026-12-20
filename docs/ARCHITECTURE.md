@@ -45,7 +45,8 @@ they share **files on disk**.
 
 **Opening a drawing.** `Home` calls `window.fire.open(path)` → `main.js` reads
 the file and starts watching it → `Editor` passes the JSON through Excalidraw's
-`restore()` and shows it.
+`restore()` and shows it, then zooms so the whole drawing fits the window
+(never above 100%, so small drawings are not blown up).
 
 **Saving.** Excalidraw calls `onChange` on every change. `Editor` serializes the
 scene with `serializeAsJSON`, and if it differs from the last saved text, saves

@@ -3,6 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Excalidraw, restore, serializeAsJSON } from '@excalidraw/excalidraw';
 
 const SAVE_DELAY_MS = 500;
+// On open, zoom so the whole drawing fits: content fills 90% of the window,
+// but small drawings are never enlarged past 100%.
+const FIT = { fitToViewport: true, viewportZoomFactor: 0.9, maxZoom: 1 };
 
 const nameOf = (file) => file.split('/').pop().replace(/\.(excalidraw|json)$/i, '');
 
@@ -10,6 +13,7 @@ export default function Editor({ file, onClose, onRenamed }) {
   const [initialData, setInitialData] = useState(null);
   const [status, setStatus] = useState('Saved');
   const apiRef = useRef(null);
+  const [api, setApi] = useState(null);
   const fileRef = useRef(file);
   const pending = useRef(null); // text waiting to be saved
   const lastSaved = useRef(null);
@@ -20,9 +24,18 @@ export default function Editor({ file, onClose, onRenamed }) {
     window.fire.open(file).then((text) => {
       lastSaved.current = text;
       const data = restore(JSON.parse(text), null, null);
-      setInitialData({ ...data, scrollToContent: true });
+      setInitialData(data);
     });
   }, [file]);
+
+  // Fit the drawing to the window once the canvas is ready.
+  useEffect(() => {
+    if (!api) return;
+    const frame = requestAnimationFrame(() => {
+      if (api.getSceneElements().length) api.scrollToContent(api.getSceneElements(), FIT);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [api]);
 
   const flush = () => {
     clearTimeout(timer.current);
@@ -82,7 +95,7 @@ export default function Editor({ file, onClose, onRenamed }) {
     <div className="editor">
       <Excalidraw
         initialData={initialData}
-        excalidrawAPI={(api) => { apiRef.current = api; }}
+        excalidrawAPI={(a) => { apiRef.current = a; setApi(a); }}
         onChange={onChange}
         name={nameOf(file)}
         UIOptions={{ canvasActions: { loadScene: false } }}

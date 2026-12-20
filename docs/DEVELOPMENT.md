@@ -52,6 +52,8 @@ move to trash, and edit the open file with the MCP server to see it reload.
 
 **Add an MCP tool:** see [MCP.md › Adding a tool](MCP.md#adding-a-tool).
 
+**Change how drawings are zoomed when opened:** `FIT` in `src/Editor.jsx`.
+
 **Change the save delay:** `SAVE_DELAY_MS` in `src/Editor.jsx`.
 
 **Change what "recent" means:** `WEEK` in `src/Home.jsx`.
