@@ -69,9 +69,20 @@ npm update
 After updating `@excalidraw/excalidraw`, delete `src/public/fonts` so the new
 fonts are copied, then run the app and `npm test`.
 
+## Packaging notes
+
+- Only `dependencies` in `package.json` are shipped inside the app. The UI
+  libraries (React, Excalidraw) are `devDependencies` because Vite already
+  bundles them into `dist/`. Keep it that way: it saves ~70 MB.
+- `homepage` in `package.json` is a placeholder (the `.deb` format requires
+  one). Replace it with the project's real URL once it has one.
+- The icon is `build/icon.png` (also copied to `electron/icon.png` for the
+  window). Redraw it with `python3 scripts/make-icon.py`.
+
 ## Releasing
 
 1. Bump `version` in `package.json` (and in `mcp/server.js`).
 2. Run `npm test` and try the app.
-3. Run `npm run dist`; packages land in `release/`.
+3. Run `npm run dist`; packages land in `release/`. Check the `.deb` with
+   `dpkg -c release/*.deb`, and start `release/linux-unpacked/fire-exceldrower`.
 4. Commit (`Release vX.Y.Z`) and tag: `git tag vX.Y.Z`.

@@ -5,7 +5,9 @@ server over stdio. It works on the same drawings folder as the app
 (`FIRE_EXCELDROWER_DIR`, default `~/Documents/fire-exceldrower`). The app does
 not need to be running; if it is and the drawing is open, it reloads live.
 
-Setup is in the [README](../README.md#connect-an-ai-agent-mcp).
+Setup is in the [README](../README.md#connect-an-ai-agent-mcp). The installed
+app ships the server too: run its binary with `ELECTRON_RUN_AS_NODE=1` and the
+path `resources/app.asar/mcp/server.js`, so users don't need Node.js.
 
 ## Concepts
 

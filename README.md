@@ -51,6 +51,20 @@ claude mcp add fire-exceldrower -- node /full/path/to/exceldrower/mcp/server.js
 }
 ```
 
+**Installed from the `.deb`** (no Node.js needed; the app runs its own copy of the server):
+
+```json
+{
+  "mcpServers": {
+    "fire-exceldrower": {
+      "command": "/opt/fire-exceldrower/fire-exceldrower",
+      "args": ["/opt/fire-exceldrower/resources/app.asar/mcp/server.js"],
+      "env": { "ELECTRON_RUN_AS_NODE": "1" }
+    }
+  }
+}
+```
+
 Then ask the agent things like *"Create a drawing called Architecture showing
 user → API → database"*. See [docs/MCP.md](docs/MCP.md) for every tool.
 
@@ -60,7 +74,9 @@ user → API → database"*. See [docs/MCP.md](docs/MCP.md) for every tool.
 npm run dist
 ```
 
-This makes an AppImage and a `.deb` in `release/`.
+This makes an AppImage and a `.deb` in `release/`. Install the `.deb` with
+`sudo apt install ./release/fire-exceldrower_0.1.0_amd64.deb`, or make the
+AppImage executable (`chmod +x`) and run it.
 
 ## Commands
 
