@@ -1,7 +1,7 @@
 {
   "name": "fire-exceldrower",
   "version": "0.1.0",
-  "description": "Free Linux desktop whiteboard built on Excalidraw, with an MCP server for AI agents.",
+  "description": "Free desktop whiteboard for Linux and Windows, built on Excalidraw, with an MCP server for AI agents.",
   "license": "MIT",
   "type": "module",
   "main": "electron/main.js",
@@ -11,8 +11,10 @@
     "start": "vite build && electron .",
     "mcp": "node mcp/server.js",
     "test": "node --test test/*.test.js",
-    "dist": "vite build && electron-builder --linux AppImage deb",
-    "icons": "electron scripts/make-icons.js"
+    "dist": "vite build && electron-builder --linux --publish never",
+    "icons": "electron scripts/make-icons.js",
+    "dist:win": "vite build && electron-builder --win --publish never",
+    "smoke": "node scripts/smoke-mcp.js"
   },
   "build": {
     "appId": "com.fire.exceldrower",
@@ -34,6 +36,17 @@
       "icon": "build/icons",
       "syncDesktopName": true
     },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-setup.${ext}",
+      "oneClick": true,
+      "perMachine": false
+    },
     "directories": {
       "output": "release"
     }
@@ -52,6 +65,10 @@
     "vite": "^8.4.4"
   },
   "author": "fire-exceldrower contributors",
-  "homepage": "https://example.com/fire-exceldrower",
-  "desktopName": "fire-exceldrower.desktop"
+  "homepage": "https://github.com/fireab/fire-exceldrower",
+  "desktopName": "fire-exceldrower.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fireab/fire-exceldrower.git"
+  }
 }

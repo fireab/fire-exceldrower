@@ -58,9 +58,10 @@ const api = {
     if (watchedFile === file) watchFile(target);
     return target;
   },
-  trash(file) {
+  // Moves the file to the system trash: Trash on Linux, Recycle Bin on Windows.
+  async trash(file) {
     if (watchedFile === file) watchFile(null);
-    storage.trashDrawing(file);
+    await shell.trashItem(file);
   },
   close: () => watchFile(null),
   async pickFile() {

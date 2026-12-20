@@ -33,10 +33,12 @@ they share **files on disk**.
 | `src/Home.jsx` | Home screen: new / open / recent / older drawings, rename, trash, previews. |
 | `src/Editor.jsx` | Editor screen: Excalidraw canvas, autosave, live reload, rename. |
 | `src/styles.css` | All app styles (Excalidraw brings its own). |
-| `shared/storage.js` | Drawings folder, list/create/read/write/rename/trash. |
+| `shared/storage.js` | Drawings folder, list/create/read/write/rename. |
 | `shared/elements.js` | Create shapes, text, labels and bound arrows; summarize a drawing. |
 | `mcp/server.js` | MCP server: one `registerTool` call per tool. |
 | `scripts/dev.js` | `npm run dev`: Vite dev server + Electron. |
+| `scripts/smoke-mcp.js` | `npm run smoke`: checks a packaged app works as an MCP server (used by CI). |
+| `.github/workflows/release.yml` | CI: test and package on Linux and Windows; publish a release on version tags. |
 | `scripts/make-icons.js` | `npm run icons`: renders `build/icon.svg` to PNGs. |
 | `build/` | App icon: `icon.svg` (source) and rendered PNGs in `icons/`. |
 | `test/` | Tests (`npm test`). |

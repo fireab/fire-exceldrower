@@ -1,6 +1,6 @@
 # 🔥 fire-exceldrower
 
-A free, offline whiteboard app for Linux, built on the open-source
+A free, offline whiteboard app for **Linux and Windows**, built on the open-source
 [Excalidraw](https://github.com/excalidraw/excalidraw) editor — plus an
 **MCP server** so AI agents (Claude Code, Claude Desktop, Cursor, …) can draw in
 your drawings too.
@@ -16,13 +16,12 @@ your drawings too.
 
 ## Install
 
-Download the `.deb` or AppImage from the **Releases** page, then:
+Download from the [Releases page](https://github.com/fireab/fire-exceldrower/releases):
 
-```bash
-sudo apt install ./fire-exceldrower_0.1.0_amd64.deb
-```
+- **Windows:** run `fire-exceldrower-<version>-setup.exe`.
+- **Linux:** `sudo apt install ./fire-exceldrower_<version>_amd64.deb`, or use the AppImage.
 
-Open **fire-exceldrower** from your app menu. The **[User guide](docs/USER_GUIDE.md)**
+Open **fire-exceldrower** from your app menu or Start menu. The **[User guide](docs/USER_GUIDE.md)**
 covers the AppImage, everyday use, where files live and troubleshooting.
 
 ## Connect an AI agent (MCP)
@@ -32,6 +31,8 @@ The installed app is also an MCP server: `fire-exceldrower --mcp`. With Claude C
 ```bash
 claude mcp add fire-exceldrower -- fire-exceldrower --mcp
 ```
+
+On Windows, use the full path to `fire-exceldrower.exe` (see the guide).
 
 Any other MCP client (Claude Desktop, Cursor, …), in its MCP config:
 
@@ -63,15 +64,21 @@ npm start
 `npm start` builds the UI and opens the app. For development with hot reload, use `npm run dev`.
 To use the MCP server from source, point your agent at `node /full/path/to/exceldrower/mcp/server.js`.
 
-## Build a Linux package
+## Build packages
 
 ```bash
 npm run dist
 ```
 
-This makes an AppImage and a `.deb` in `release/`. Install the `.deb` with
-`sudo apt install ./release/fire-exceldrower_0.1.0_amd64.deb`, or make the
-AppImage executable (`chmod +x`) and run it.
+```bash
+npm run dist:win
+```
+
+`npm run dist` makes the Linux AppImage and `.deb`, and `npm run dist:win` makes
+the Windows installer, all in `release/`. Building for Windows on Linux needs
+Wine. You usually don't build releases by hand: pushing a version tag makes
+GitHub Actions build both and publish a release (see
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#releasing)).
 
 ## Commands
 
@@ -81,7 +88,9 @@ AppImage executable (`chmod +x`) and run it.
 | `npm run dev` | Run the app with hot reload for the UI |
 | `npm test` | Run the MCP server tests |
 | `npm run mcp` | Start the MCP server by hand (stdio) |
-| `npm run dist` | Build AppImage + `.deb` into `release/` |
+| `npm run dist` | Build Linux AppImage + `.deb` into `release/` |
+| `npm run dist:win` | Build the Windows installer into `release/` |
+| `npm run smoke -- <app>` | Check a packaged app works as an MCP server |
 | `npm run icons` | Re-render the app icon PNGs from `build/icon.svg` |
 
 ## Settings

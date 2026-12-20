@@ -91,19 +91,3 @@ export function renameDrawing(file, newName) {
   fs.renameSync(file, target);
   return target;
 }
-
-// Moves the file to the system trash folder instead of deleting it for good.
-export function trashDrawing(file) {
-  const trash = path.join(os.homedir(), '.local', 'share', 'Trash');
-  const filesDir = path.join(trash, 'files');
-  const infoDir = path.join(trash, 'info');
-  fs.mkdirSync(filesDir, { recursive: true });
-  fs.mkdirSync(infoDir, { recursive: true });
-  let base = path.basename(file);
-  while (fs.existsSync(path.join(filesDir, base))) base = `${Date.now()}-${base}`;
-  fs.writeFileSync(
-    path.join(infoDir, base + '.trashinfo'),
-    `[Trash Info]\nPath=${encodeURI(file)}\nDeletionDate=${new Date().toISOString().slice(0, 19)}\n`,
-  );
-  fs.renameSync(file, path.join(filesDir, base));
-}

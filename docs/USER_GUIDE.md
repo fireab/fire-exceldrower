@@ -12,9 +12,33 @@ If you want to work on the code instead, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Install
 
-Download one of these files from the project's GitHub **Releases** page.
+Download the file for your system from the
+[Releases page](https://github.com/fireab/fire-exceldrower/releases):
 
-### `.deb` (Ubuntu, Debian, Linux Mint, Pop!_OS …): recommended
+| System | File |
+| --- | --- |
+| Windows 10 / 11 | `fire-exceldrower-<version>-setup.exe` |
+| Ubuntu, Debian, Mint, Pop!_OS … | `fire-exceldrower_<version>_amd64.deb` |
+| Any other Linux | `fire-exceldrower-<version>.AppImage` |
+
+### Windows
+
+Double-click `fire-exceldrower-<version>-setup.exe`. It installs for your user
+only (no admin rights needed) and adds a Start menu and desktop shortcut.
+
+The installer isn't code-signed, so Windows may show *"Windows protected your
+PC"*. Click **More info → Run anyway**. This is normal for free open-source
+apps.
+
+The app is installed to:
+
+```
+C:\Users\<you>\AppData\Local\Programs\fire-exceldrower\fire-exceldrower.exe
+```
+
+The AI agent setup below needs this path.
+
+### Linux: `.deb` (Ubuntu, Debian, Linux Mint, Pop!_OS …), recommended
 
 ```bash
 sudo apt install ./fire-exceldrower_0.1.0_amd64.deb
@@ -23,7 +47,7 @@ sudo apt install ./fire-exceldrower_0.1.0_amd64.deb
 Then open **fire-exceldrower** from your app menu, or run `fire-exceldrower` in
 a terminal.
 
-### AppImage (any distribution)
+### Linux: AppImage (any distribution)
 
 ```bash
 chmod +x fire-exceldrower-0.1.0.AppImage
@@ -54,7 +78,7 @@ setup below needs its full path.
   rest. Each card shows a preview.
 - Click a card to open the drawing.
 - Double-click its name (or click ✎) to rename it.
-- Click 🗑 to move it to your system Trash. You can restore it from there.
+- Click 🗑 to move it to the Trash (Recycle Bin on Windows). You can restore it from there.
 
 **Editor.**
 
@@ -72,11 +96,13 @@ Useful Excalidraw shortcuts: `R` rectangle, `O` ellipse, `A` arrow, `T` text,
 
 ## Your files
 
-Every drawing is a normal file in:
+Every drawing is a normal file in the `fire-exceldrower` folder inside your
+Documents folder:
 
-```
-~/Documents/fire-exceldrower/
-```
+| System | Folder |
+| --- | --- |
+| Linux | `~/Documents/fire-exceldrower/` |
+| Windows | `C:\Users\<you>\Documents\fire-exceldrower\` |
 
 - Back them up, sync them (Dropbox, Syncthing, git …) or send them like any
   other file.
@@ -91,6 +117,9 @@ environment variable set to another folder:
 ```bash
 FIRE_EXCELDROWER_DIR=~/Dropbox/drawings fire-exceldrower
 ```
+
+On Windows, set it once with `setx FIRE_EXCELDROWER_DIR "D:\drawings"` in a
+terminal, then restart the app.
 
 ## Let an AI agent draw (MCP)
 
@@ -116,8 +145,9 @@ run this yourself: your AI assistant starts it when it needs it.
 
 | You installed | Command | Arguments |
 | --- | --- | --- |
-| `.deb` | `fire-exceldrower` | `--mcp` |
-| AppImage | full path to the AppImage, e.g. `/home/you/Applications/fire-exceldrower-0.1.0.AppImage` | `--mcp` |
+| Windows | `C:\Users\<you>\AppData\Local\Programs\fire-exceldrower\fire-exceldrower.exe` | `--mcp` |
+| Linux `.deb` | `fire-exceldrower` | `--mcp` |
+| Linux AppImage | full path to the AppImage, e.g. `/home/you/Applications/fire-exceldrower-0.1.0.AppImage` | `--mcp` |
 
 You don't need Node.js: the app brings its own runtime.
 
@@ -125,6 +155,12 @@ You don't need Node.js: the app brings its own runtime.
 
 ```bash
 claude mcp add fire-exceldrower -- fire-exceldrower --mcp
+```
+
+On Windows, use the full path (keep the quotes):
+
+```
+claude mcp add fire-exceldrower -- "C:\Users\<you>\AppData\Local\Programs\fire-exceldrower\fire-exceldrower.exe" --mcp
 ```
 
 To make it available in every project, not just the current folder, add
@@ -136,8 +172,8 @@ claude mcp list
 
 ### Claude Desktop, Cursor, Windsurf and other apps
 
-These apps use a JSON config file. Add this inside it (for an AppImage, put
-its full path in `command`):
+These apps use a JSON config file. Add this inside it. On Windows or with the
+AppImage, put the app's full path in `command` instead (see the table above):
 
 ```json
 {
@@ -155,8 +191,21 @@ Where the file is:
 | App | Config file |
 | --- | --- |
 | Claude Desktop | Settings → Developer → Edit Config (`claude_desktop_config.json`) |
-| Cursor | `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project) |
+| Cursor | `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project). On Windows `~` is `C:\Users\<you>`. |
 | Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+
+On Windows, every `\` in a JSON path must be doubled:
+
+```json
+{
+  "mcpServers": {
+    "fire-exceldrower": {
+      "command": "C:\\Users\\<you>\\AppData\\Local\\Programs\\fire-exceldrower\\fire-exceldrower.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
 
 If the file already has an `mcpServers` section, add only the
 `"fire-exceldrower": { … }` part to it. Restart the app afterwards.
@@ -191,6 +240,9 @@ Tips:
 **Update.** Download the new release and install it the same way. Your
 drawings stay where they are.
 
+**Uninstall on Windows:** Settings → Apps → Installed apps → fire-exceldrower →
+Uninstall.
+
 **Uninstall the `.deb`:**
 
 ```bash
@@ -199,7 +251,7 @@ sudo apt remove fire-exceldrower
 
 **Uninstall the AppImage:** delete the file.
 
-Your drawings in `~/Documents/fire-exceldrower/` are kept in both cases. Delete
+Your drawings in `Documents/fire-exceldrower` are kept in every case. Delete
 that folder yourself if you want them gone. Also remove the `fire-exceldrower`
 entry from your AI assistant's MCP config. In Claude Code:
 
@@ -211,10 +263,11 @@ claude mcp remove fire-exceldrower
 
 | Problem | Fix |
 | --- | --- |
+| Windows says *"Windows protected your PC"* | The installer isn't code-signed. Click **More info → Run anyway**. |
 | AppImage doesn't start: `libfuse.so.2` missing | `sudo apt install libfuse2t64` (older systems: `libfuse2`) |
-| AI assistant says the server failed or isn't connected | Run `fire-exceldrower --mcp` in a terminal. It should wait silently (press Ctrl+C to stop). If it says *command not found*, use the full path: `/opt/fire-exceldrower/fire-exceldrower` for the `.deb`, or the AppImage's path. |
+| AI assistant says the server failed or isn't connected | Run `fire-exceldrower --mcp` in a terminal. It should wait silently (press Ctrl+C to stop). If it says *command not found*, use the full path: `/opt/fire-exceldrower/fire-exceldrower` for the `.deb`, the AppImage's path, or the `.exe` path on Windows. |
 | Agent's changes don't show in the open drawing | Check that the app and the MCP server use the same folder (`FIRE_EXCELDROWER_DIR`). Going Home and reopening the drawing always shows the latest version. |
 | A drawing is missing from the home screen | Only files in the drawings folder are listed. Use **Open file…** for files elsewhere, or move them into the folder. |
-| Deleted a drawing by mistake | Open your system Trash and restore it. |
+| Deleted a drawing by mistake | Restore it from the Trash (Recycle Bin on Windows). |
 
-Found a bug? Open an issue on the project's GitHub page.
+Found a bug? [Open an issue](https://github.com/fireab/fire-exceldrower/issues).

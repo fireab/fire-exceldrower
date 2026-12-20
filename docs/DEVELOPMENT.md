@@ -11,7 +11,7 @@ These also live in [`CLAUDE.md`](../CLAUDE.md) so AI assistants follow them.
 
 ## Setup
 
-Node.js 20+ and npm, on Linux.
+Node.js 20+ and npm, on Linux or Windows. (Building the Windows installer on Linux also needs Wine.)
 
 ```bash
 npm install
@@ -76,24 +76,52 @@ fonts are copied, then run the app and `npm test`.
 - Only `dependencies` in `package.json` are shipped inside the app. The UI
   libraries (React, Excalidraw) are `devDependencies` because Vite already
   bundles them into `dist/`. Keep it that way: it saves ~70 MB.
-- `homepage` in `package.json` is a placeholder (the `.deb` format requires
-  one). Replace it with the project's real URL once it has one.
+- `homepage` in `package.json` is the GitHub repo (the `.deb` format requires
+  one).
+- Windows uses an NSIS installer: one click, per user, no admin rights
+  (`build.nsis` in `package.json`). It isn't code-signed, so Windows
+  SmartScreen warns on first run; signing needs a paid certificate.
+- Deleting a drawing uses Electron's `shell.trashItem`, which uses the Trash
+  on Linux and the Recycle Bin on Windows.
 - The icon's source is `build/icon.svg`. After editing it, run `npm run icons`
   to render `build/icons/<size>x<size>.png` (16–512 px, used by the `.deb` and
   AppImage), `build/icon.png` and `electron/icon.png` (window icon). Commit the
   PNGs too. The home screen shows the SVG directly.
 
+## CI and releases (GitHub Actions)
+
+`.github/workflows/release.yml` runs on every push to `master`/`main`, on pull
+requests, and on version tags. On both Ubuntu and Windows it runs `npm ci`,
+`npm test`, builds the packages, and runs `npm run smoke` against the packaged
+app (it starts `<app> --mcp` and creates a drawing through MCP). The packages
+are kept as workflow artifacts, so you can download a build of any commit from
+the run's page.
+
+When the push is a tag like `v0.2.0`, a last job creates the GitHub release and
+attaches the `.exe`, `.deb` and `.AppImage`. The tag must match `version` in
+`package.json`, or the build fails.
+
 ## Releasing
 
-1. Bump `version` in `package.json` (and in `mcp/server.js`).
+1. Bump `version` in `package.json` (and in `mcp/server.js`), then run
+   `npm install` so `package-lock.json` matches.
 2. Run `npm test` and try the app.
-3. Run `npm run dist`; packages land in `release/`. Check the `.deb` with
-   `dpkg -c release/*.deb`, and start `release/linux-unpacked/fire-exceldrower`.
-   Test MCP mode on the build too:
-   `release/linux-unpacked/fire-exceldrower --mcp` should wait silently on stdin.
-4. Commit (`Release vX.Y.Z`) and tag: `git tag vX.Y.Z`, then
-   `git push && git push --tags`.
-5. Make a GitHub release with both packages attached:
-   `gh release create vX.Y.Z release/*.deb release/*.AppImage --generate-notes`.
-   Users follow [USER_GUIDE.md](USER_GUIDE.md), so update it when install
-   steps or file names change.
+3. Commit (`Release vX.Y.Z`), tag and push:
+
+   ```bash
+   git tag vX.Y.Z
+   ```
+
+   ```bash
+   git push && git push --tags
+   ```
+
+4. Wait for the *Build and release* workflow to finish. The release appears on
+   the repo's Releases page with release notes made from the commits. Edit the
+   notes there if you like.
+
+If the workflow fails, fix the problem, delete the tag
+(`git tag -d vX.Y.Z && git push --delete origin vX.Y.Z`) and tag again.
+
+Users follow [USER_GUIDE.md](USER_GUIDE.md), so update it when install steps
+or file names change.
