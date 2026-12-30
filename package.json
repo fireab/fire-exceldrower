@@ -1,6 +1,6 @@
 {
   "name": "fire-exceldrower",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free desktop whiteboard for Linux and Windows, built on Excalidraw, with an MCP server for AI agents.",
   "license": "MIT",
   "type": "module",

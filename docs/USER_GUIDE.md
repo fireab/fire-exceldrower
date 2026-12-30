@@ -41,7 +41,7 @@ The AI agent setup below needs this path.
 ### Linux: `.deb` (Ubuntu, Debian, Linux Mint, Pop!_OS …), recommended
 
 ```bash
-sudo apt install ./fire-exceldrower_0.1.0_amd64.deb
+sudo apt install ./fire-exceldrower_0.2.0_amd64.deb
 ```
 
 Then open **fire-exceldrower** from your app menu, or run `fire-exceldrower` in
@@ -50,11 +50,11 @@ a terminal.
 ### Linux: AppImage (any distribution)
 
 ```bash
-chmod +x fire-exceldrower-0.1.0.AppImage
+chmod +x fire-exceldrower-0.2.0.AppImage
 ```
 
 ```bash
-./fire-exceldrower-0.1.0.AppImage
+./fire-exceldrower-0.2.0.AppImage
 ```
 
 AppImages need FUSE 2. If it doesn't start and says `libfuse.so.2` is missing,
@@ -155,7 +155,7 @@ run this yourself: your AI assistant starts it when it needs it.
 | --- | --- | --- |
 | Windows | `C:\Users\<you>\AppData\Local\Programs\fire-exceldrower\fire-exceldrower.exe` | `--mcp` |
 | Linux `.deb` | `fire-exceldrower` | `--mcp` |
-| Linux AppImage | full path to the AppImage, e.g. `/home/you/Applications/fire-exceldrower-0.1.0.AppImage` | `--mcp` |
+| Linux AppImage | full path to the AppImage, e.g. `/home/you/Applications/fire-exceldrower-0.2.0.AppImage` | `--mcp` |
 
 You don't need Node.js: the app brings its own runtime.
 

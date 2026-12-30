@@ -13,7 +13,7 @@ import * as storage from '../shared/storage.js';
 import * as el from '../shared/elements.js';
 
 const server = new McpServer(
-  { name: 'fire-exceldrower', version: '0.1.0' },
+  { name: 'fire-exceldrower', version: '0.2.0' },
   {
     instructions: [
       'Draw diagrams in fire-exceldrower (Excalidraw) drawings.',
