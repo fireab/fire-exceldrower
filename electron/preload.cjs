@@ -4,6 +4,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 const call = (name) => (...args) => ipcRenderer.invoke(name, ...args);
 
+ipcRenderer.setMaxListeners(0); // every open tab listens for file changes
+
 contextBridge.exposeInMainWorld('fire', {
   dir: call('dir'),
   list: call('list'),
@@ -16,9 +18,9 @@ contextBridge.exposeInMainWorld('fire', {
   trash: call('trash'),
   close: call('close'),
   pickFile: call('pickFile'),
-  // Called with the new file text when an agent edits the open drawing.
+  // Called with (file, text) when an agent edits an open drawing.
   onFileChanged(callback) {
-    const listener = (_e, text) => callback(text);
+    const listener = (_e, file, text) => callback(file, text);
     ipcRenderer.on('file-changed', listener);
     return () => ipcRenderer.removeListener('file-changed', listener);
   },

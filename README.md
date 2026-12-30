@@ -30,6 +30,8 @@ Your drawings are plain files on your disk. No account, no cloud, no subscriptio
   after you stop.
 - 🗂️ **Home screen:** your recent drawings (last 7 days) and older ones, with
   previews. Rename them, or send them to the Trash (Recycle Bin on Windows).
+- 📑 **Tabs:** keep several drawings open and switch with a click or Ctrl+Tab.
+  Each keeps its own undo history and zoom.
 - 📁 **Your files, on your disk:** every drawing is a normal `.excalidraw` file
   in `Documents/fire-exceldrower`. Back them up, sync them, or open them on
   excalidraw.com.

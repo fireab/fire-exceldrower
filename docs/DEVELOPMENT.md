@@ -41,7 +41,9 @@ This starts the MCP server and drives it with a real MCP client
 
 The desktop UI has no automated tests yet. Before committing a UI change, check
 by hand: create a drawing, draw, go Home (preview shows it), reopen, rename,
-move to trash, and edit the open file with the MCP server to see it reload.
+move to trash, and edit the open file with the MCP server to see it reload. With
+two tabs open, also check that undo and zoom survive switching, and that tabs
+come back after a restart.
 
 ## Common tasks
 

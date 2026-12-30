@@ -5,7 +5,7 @@ import logo from '../build/icon.svg';
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
-export default function Home({ onOpen }) {
+export default function Home({ onOpen, onNew, onRenamed, onTrashed }) {
   const [drawings, setDrawings] = useState(null);
   const [dir, setDir] = useState('');
 
@@ -15,11 +15,14 @@ export default function Home({ onOpen }) {
     window.fire.dir().then(setDir);
   }, []);
 
-  const createNew = async () => onOpen(await window.fire.create());
   const openFile = async () => {
     const file = await window.fire.pickFile();
     if (file) onOpen(file);
   };
+
+  // Open tabs must follow when their drawing is renamed or trashed here.
+  const renamed = (from, to) => { onRenamed(from, to); refresh(); };
+  const trashed = (file) => { onTrashed(file); refresh(); };
 
   const now = Date.now();
   const recent = (drawings || []).filter((d) => now - d.modified < WEEK);
@@ -30,7 +33,7 @@ export default function Home({ onOpen }) {
       <header>
         <h1><img src={logo} alt="" className="logo" />fire-exceldrower</h1>
         <div className="actions">
-          <button className="primary" onClick={createNew}>+ New drawing</button>
+          <button className="primary" onClick={onNew}>+ New drawing</button>
           <button onClick={openFile}>Open file…</button>
         </div>
       </header>
@@ -39,38 +42,37 @@ export default function Home({ onOpen }) {
       {drawings && drawings.length === 0 && (
         <div className="empty">No drawings yet. Click <b>New drawing</b> to start.</div>
       )}
-      <Section title="Recent" items={recent} onOpen={onOpen} onChange={refresh} />
-      <Section title="Older" items={older} onOpen={onOpen} onChange={refresh} />
+      <Section title="Recent" items={recent} onOpen={onOpen} onRenamed={renamed} onTrashed={trashed} />
+      <Section title="Older" items={older} onOpen={onOpen} onRenamed={renamed} onTrashed={trashed} />
     </div>
   );
 }
 
-function Section({ title, items, onOpen, onChange }) {
+function Section({ title, items, ...actions }) {
   if (!items.length) return null;
   return (
     <section>
       <h2>{title}</h2>
       <div className="grid">
-        {items.map((d) => <Card key={d.path} drawing={d} onOpen={onOpen} onChange={onChange} />)}
+        {items.map((d) => <Card key={d.path} drawing={d} {...actions} />)}
       </div>
     </section>
   );
 }
 
-function Card({ drawing, onOpen, onChange }) {
+function Card({ drawing, onOpen, onRenamed, onTrashed }) {
   const [renaming, setRenaming] = useState(false);
 
   const rename = async (value) => {
     setRenaming(false);
     if (value.trim() && value.trim() !== drawing.name) {
-      await window.fire.rename(drawing.path, value.trim());
-      onChange();
+      onRenamed(drawing.path, await window.fire.rename(drawing.path, value.trim()));
     }
   };
   const trash = async () => {
     if (confirm(`Move "${drawing.name}" to the trash?`)) {
       await window.fire.trash(drawing.path);
-      onChange();
+      onTrashed(drawing.path);
     }
   };
 

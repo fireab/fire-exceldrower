@@ -27,11 +27,13 @@ they share **files on disk**.
 
 | Path | What is in it |
 | --- | --- |
-| `electron/main.js` | Electron main process. Opens the window (or, with `--mcp`, runs the MCP server), serves the built UI as `app://ui/…`, does all file work, watches the open file. |
+| `electron/main.js` | Electron main process. Opens the window (or, with `--mcp`, runs the MCP server), serves the built UI as `app://ui/…`, does all file work, watches the open files. |
 | `electron/preload.cjs` | The only bridge from UI to main process. Exposes `window.fire.*`. |
-| `src/main.jsx` | UI entry. Switches between the two screens. |
+| `src/main.jsx` | UI entry. Holds the open tabs, shows Home or an editor, handles tab shortcuts. |
+| `src/TabBar.jsx` | The row of tabs: Home, open drawings, new drawing. |
+| `src/nameOf.js` | File path → drawing name. |
 | `src/Home.jsx` | Home screen: new / open / recent / older drawings, rename, trash, previews. |
-| `src/Editor.jsx` | Editor screen: Excalidraw canvas, autosave, live reload, rename. |
+| `src/Editor.jsx` | One open drawing: Excalidraw canvas, autosave, live reload, rename. |
 | `src/styles.css` | All app styles (Excalidraw brings its own). |
 | `shared/storage.js` | Drawings folder, list/create/read/write/rename. |
 | `shared/elements.js` | Create shapes, text, labels and bound arrows; summarize a drawing. |
@@ -53,16 +55,24 @@ the file and starts watching it → `Editor` passes the JSON through Excalidraw'
 `restore()` and shows it, then zooms so the whole drawing fits the window
 (never above 100%, so small drawings are not blown up).
 
+**Tabs.** `App` in `main.jsx` keeps a list of tabs. A tab's `Editor` is created
+the first time the tab is shown and then stays alive until the tab is closed;
+inactive ones are hidden with CSS (`.screen.hidden`), not removed. That is what
+keeps undo history and zoom, at the cost of memory per opened tab. The list is
+saved in `localStorage`, so tabs come back after a restart, and only the active
+one is loaded at start.
+
 **Saving.** Excalidraw calls `onChange` on every change. `Editor` serializes the
 scene with `serializeAsJSON`, and if it differs from the last saved text, saves
-it 500 ms later (`SAVE_DELAY_MS`). When leaving the editor it saves at once;
+it 500 ms later (`SAVE_DELAY_MS`). When you switch or close a tab it saves at once;
 when the window closes it saves with a blocking call (`saveSync`).
-Files are written to a temp file and renamed, so nobody reads half a file.
+Opening a drawing, or reloading it after an outside change, never writes the
+file: only real edits do. Files are written to a temp file and renamed, so nobody reads half a file.
 
 **Live updates from agents.** The MCP server just rewrites the file. `main.js`
-watches the drawing's folder; when the open file changes and the content is not
-what the app itself last wrote, it sends `file-changed` to the UI, which calls
-`updateScene`. If you and an agent edit at the very same moment, the last
+watches the folder of every loaded tab's drawing; when such a file changes and
+the content is not what the app itself last wrote, it sends `file-changed` to
+the UI, and that drawing's `Editor` calls `updateScene`, even in a hidden tab. If you and an agent edit at the very same moment, the last
 write wins.
 
 **MCP mode.** `fire-exceldrower --mcp` opens no window: `main.js` starts its

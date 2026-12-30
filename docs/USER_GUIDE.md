@@ -76,7 +76,7 @@ setup below needs its full path.
   your computer. It is edited in place.
 - **Recent** shows drawings changed in the last 7 days. **Older** shows the
   rest. Each card shows a preview.
-- Click a card to open the drawing.
+- Click a card to open the drawing in a tab.
 - Double-click its name (or click ✎) to rename it.
 - Click 🗑 to move it to the Trash (Recycle Bin on Windows). You can restore it from there.
 
@@ -87,9 +87,17 @@ setup below needs its full path.
 - **No save button.** Every change is saved automatically half a second after
   you stop. The top right corner says *Saving…* and then *Saved*.
 - Rename the drawing in the box at the top right.
-- **⌂ Home** goes back to the list.
 - A drawing opens zoomed so all of it fits the window. Scroll to move around,
   and use Ctrl + scroll to zoom.
+
+**Tabs.** Every drawing you open gets a tab at the top of the window.
+
+- Click a tab to switch, or press Ctrl+Tab (Ctrl+Shift+Tab goes backwards).
+- **⌂** on the left goes to the home screen. **+** creates a new drawing.
+- Close a tab with **×**, a middle click or Ctrl+W. The drawing is already
+  saved, so nothing is lost.
+- Each tab keeps its own undo history, zoom and position until you close it.
+- Your tabs come back the next time you start the app. Undo history doesn't.
 
 Useful Excalidraw shortcuts: `R` rectangle, `O` ellipse, `A` arrow, `T` text,
 `V` select, `H` hand, Ctrl+Z undo, Shift+1 zoom to fit, `?` all shortcuts.

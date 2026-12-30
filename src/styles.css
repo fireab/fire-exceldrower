@@ -17,6 +17,26 @@ button:hover { background: #f0eee9; }
 button.primary { background: #e8590c; border-color: #e8590c; color: #fff; }
 button.primary:hover { background: #d9480f; }
 
+/* ---- Tabs ---- */
+#root { display: flex; flex-direction: column; }
+main { flex: 1; position: relative; min-height: 0; }
+.screen { position: absolute; inset: 0; overflow: auto; z-index: 1; background: #f6f5f2; }
+/* Hidden, not removed: the editor keeps its size, zoom and undo history. */
+.screen.hidden { visibility: hidden; pointer-events: none; z-index: 0; }
+.tabbar { display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 8px; background: #e9e7e1; }
+.tabbar button { border: none; background: none; padding: 4px 10px; border-radius: 6px; }
+.tabbar button:hover { background: #dcd9d1; }
+.tabbar .home-tab, .tabbar .new-tab { font-size: 18px; line-height: 22px; }
+.tabbar .home-tab.active { background: #fff; }
+.tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tab { display: flex; align-items: center; flex: 0 0 auto; max-width: 200px; height: 30px; padding-right: 4px; border-radius: 6px; }
+.tab:hover { background: #dcd9d1; }
+.tab.active { background: #fff; }
+.tabbar .tab-name { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabbar .tab-name:hover { background: none; }
+.tabbar .tab-close { padding: 0 6px; opacity: .5; }
+.tabbar .tab-close:hover { opacity: 1; }
+
 /* ---- Home ---- */
 .home { max-width: 1200px; margin: 0 auto; padding: 32px; }
 .home header { display: flex; align-items: center; justify-content: space-between; }
@@ -50,4 +70,3 @@ button.primary:hover { background: #d9480f; }
 }
 .topbar .title:hover, .topbar .title:focus { border-color: #d0cec8; background: #fff; color: #1e1e1e; }
 .topbar .status { font-size: 12px; color: #888; min-width: 52px; }
-.topbar button { padding: 6px 12px; height: 36px; display: flex; align-items: center; white-space: nowrap; }

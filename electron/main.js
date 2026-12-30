@@ -11,32 +11,34 @@ import * as storage from '../shared/storage.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 let win;
 
-// --- watching the open drawing --------------------------------------------
-// When an AI agent (via the MCP server) changes the open file, we tell the UI
-// to reload it. `lastWritten` lets us ignore changes we made ourselves.
-let watcher = null;
-let watchedFile = null;
-let lastWritten = null;
+// --- watching the open drawings -------------------------------------------
+// When an AI agent (via the MCP server) changes an open file, we tell the UI
+// to reload it. There is one entry per open tab: file -> { watcher, lastWritten }.
+// `lastWritten` lets us ignore changes we made ourselves.
+const open = new Map();
 
 function watchFile(file) {
-  watcher?.close();
-  watcher = null;
-  watchedFile = file;
-  lastWritten = null;
-  if (!file) return;
+  unwatchFile(file);
   // Watch the folder (not the file): saves replace the file via rename.
   let timer;
-  watcher = fs.watch(path.dirname(file), (_event, changed) => {
+  const entry = { lastWritten: null };
+  entry.watcher = fs.watch(path.dirname(file), (_event, changed) => {
     if (changed !== path.basename(file)) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (watchedFile !== file || !fs.existsSync(file)) return;
+      if (open.get(file) !== entry || !fs.existsSync(file)) return;
       const text = fs.readFileSync(file, 'utf8');
-      if (text === lastWritten) return;
-      lastWritten = text;
-      win?.webContents.send('file-changed', text);
+      if (text === entry.lastWritten) return;
+      entry.lastWritten = text;
+      win?.webContents.send('file-changed', file, text);
     }, 150);
   });
+  open.set(file, entry);
+}
+
+function unwatchFile(file) {
+  open.get(file)?.watcher.close();
+  open.delete(file);
 }
 
 // --- functions the UI can call --------------------------------------------
@@ -46,24 +48,28 @@ const api = {
   create: () => storage.createDrawing('Untitled').path,
   read: (file) => fs.readFileSync(file, 'utf8'),
   open(file) {
+    const text = fs.readFileSync(file, 'utf8');
     watchFile(file);
-    return fs.readFileSync(file, 'utf8');
+    return text;
   },
   save(file, text) {
-    lastWritten = text;
+    if (open.has(file)) open.get(file).lastWritten = text;
     storage.writeText(file, text);
   },
   rename(file, name) {
     const target = storage.renameDrawing(file, name);
-    if (watchedFile === file) watchFile(target);
+    if (open.has(file)) {
+      unwatchFile(file);
+      watchFile(target);
+    }
     return target;
   },
   // Moves the file to the system trash: Trash on Linux, Recycle Bin on Windows.
   async trash(file) {
-    if (watchedFile === file) watchFile(null);
     await shell.trashItem(file);
+    unwatchFile(file);
   },
-  close: () => watchFile(null),
+  close: (file) => unwatchFile(file),
   async pickFile() {
     const res = await dialog.showOpenDialog(win, {
       properties: ['openFile'],
